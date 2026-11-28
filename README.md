@@ -17,18 +17,18 @@ Externe verkopers (bv. "Verkoop door ThuisSelect" op bol) worden genegeerd.
 
 | Wanneer | Hoe vaak |
 |---|---|
-| Werkdagen 07:00–12:00 | elke 10 minuten |
-| Werkdagen 12:00–22:00 | elk half uur |
-| Weekend 09:00–22:00 | elk uur |
+| Werkdagen 07:00–12:00 | elke 5 minuten |
+| Werkdagen 12:00–22:00 | elk kwartier |
+| Weekend 09:00–22:00 | elk half uur |
 
-Dat zijn zo'n 1.200 minuten per maand, binnen de gratis 2.000 minuten van een privé-repository.
+GitHub Actions is gratis voor openbare repositories.
 GitHub voert geplande taken soms een paar minuten later uit dan gepland.
 
 ## Instellen
 
 1. Installeer **ntfy** op je telefoon (App Store / Play Store, gratis).
 2. Tik op **+** en abonneer je op het onderwerp: `ps5-abcoude-e85d2d1fbe`
-3. Zet de bestanden in een (privé) GitHub-repository en ga naar **Actions** → schakel workflows in.
+3. Zet de bestanden in een GitHub-repository en ga naar **Actions** → schakel workflows in.
 4. Test: **Actions → PS5-voorraadcheck → Run workflow**. Binnen ~1 minuut krijg je een overzicht op je telefoon.
 
 ## Aanpassen

@@ -3,9 +3,11 @@ name: PS5-voorraadcheck
 on:
   schedule:
     # Tijden in UTC (Nederland = UTC+1 in de winter).
-    - cron: "*/10 6-10 * * 1-5"    # werkdagen 07:00-12:00: elke 10 minuten (grootste kans op nieuwe voorraad)
-    - cron: "5,35 11-20 * * 1-5"   # werkdagen 12:00-22:00: elk half uur
-    - cron: "15 8-20 * * 0,6"      # weekend 09:00-22:00: elk uur
+    - cron: "*/5 6-10 * * 1-5"     # werkdagen 07:00-12:00: elke 5 minuten (grootste kans op nieuwe voorraad)
+    - cron: "*/15 11-20 * * 1-5"   # werkdagen 12:00-22:00: elk kwartier
+    - cron: "*/30 8-20 * * 0,6"    # weekend 09:00-22:00: elk half uur
+  push:
+    branches: [main]              # na elke wijziging één testrun met overzicht
   workflow_dispatch:
     inputs:
       summary:
@@ -42,7 +44,7 @@ jobs:
           restore-keys: ps5-state-
 
       - name: Winkels checken
-        run: python checker.py ${{ (github.event_name == 'workflow_dispatch' && inputs.summary) && '--summary' || '' }}
+        run: python checker.py ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.summary)) && '--summary' || '' }}
 
       - name: Status bewaren
         if: always()
