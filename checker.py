@@ -1,6 +1,6 @@
 """PS5-voorraadchecker.
 
-Kijkt bij Coolblue, bol, MediaMarkt, Alternate en Amazon.nl of er een nieuwe
+Kijkt bij Coolblue en Alternate of er een nieuwe
 PS5 te koop is (verkocht door de winkel zelf) en stuurt een pushmelding via ntfy.
 
 Draait via GitHub Actions (zie .github/workflows/ps5.yml). Lokaal testen:
@@ -46,6 +46,10 @@ HEADERS = {
 COOLBLUE_PRODUCTS = [
     "https://www.coolblue.nl/product/941836/playstation-5-slim-digital-edition.html",
     "https://www.coolblue.nl/product/941835/playstation-5-slim-disc-edition.html",
+    "https://www.coolblue.nl/product/942411/playstation-5-slim-digital-edition-bluebuilt-oplaadstation.html",
+    "https://www.coolblue.nl/product/963048/playstation-5-slim-digital-edition-covers-zwart.html",
+    "https://www.coolblue.nl/product/963050/playstation-5-slim-digital-edition-covers-zwart-oplaadstation.html",
+    "https://www.coolblue.nl/product/952848/playstation-5-slim-disc-edition-oplaadstation.html",
 ]
 COOLBLUE_LISTING = "https://www.coolblue.nl/consoles/playstation5"
 
@@ -350,7 +354,9 @@ def check_amazon() -> ShopResult:
     return res
 
 
-SHOPS = [check_coolblue, check_bol, check_mediamarkt, check_alternate, check_amazon]
+# bol, MediaMarkt en Amazon blokkeren scripts (HTTP 403/503); die worden daarom niet
+# gecontroleerd. Gebruik daarvoor de voorraadmeldingen in hun eigen apps.
+SHOPS = [check_coolblue, check_alternate]
 
 
 # ---------------------------------------------------------------- melden
@@ -438,7 +444,7 @@ def main() -> int:
         lines = []
         for r in results:
             if not r.ok:
-                lines.append(f"{r.shop}: niet gelukt ({r.error})")
+                lines.append(f"{r.shop}: niet gelukt ({r.error[:60]})")
                 continue
             hits = [it for it in r.items if it.interesting]
             lines.append(f"{r.shop}: " + ("BESCHIKBAAR – " + "; ".join(describe(h) for h in hits)

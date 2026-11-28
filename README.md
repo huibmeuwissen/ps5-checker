@@ -1,6 +1,6 @@
 # PS5-voorraadchecker
 
-Kijkt automatisch bij **Coolblue, bol, MediaMarkt, Alternate en Amazon.nl** of er een
+Kijkt automatisch bij **Coolblue** (online én ophalen in de winkel) en **Alternate** of er een
 nieuwe PS5 te koop is, en stuurt een **pushmelding naar je telefoon** via de gratis app *ntfy*.
 Draait gratis op GitHub Actions; je laptop hoeft niet aan.
 
@@ -11,7 +11,8 @@ Draait gratis op GitHub Actions; je laptop hoeft niet aan.
 - **Elke ochtend rond 8 uur:** een kort overzicht per winkel, zodat je weet dat de checker draait.
 - **Als een winkel steeds niet lukt** (bijv. omdat hij scripts blokkeert): één waarschuwing.
 
-Externe verkopers (bv. "Verkoop door ThuisSelect" op bol) worden genegeerd.
+**bol, MediaMarkt en Amazon** blokkeren scripts en worden daarom niet gecontroleerd.
+Zet daarvoor de voorraadmelding aan in hun eigen app of op hun website.
 
 ## Hoe vaak?
 
@@ -40,6 +41,4 @@ GitHub voert geplande taken soms een paar minuten later uit dan gepland.
 ## Beperkingen
 
 - Winkels passen hun websites soms aan; dan kan de herkenning stoppen met werken. Het dagoverzicht laat zien of elke winkel nog lukt.
-- **bol en Amazon** blokkeren scripts vaak. Dan krijg je daarover één waarschuwing.
-- **MediaMarkt** winkelvoorraad (ophalen in een filiaal) wordt niet gecontroleerd, alleen online voorraad.
 - De checker koopt niets en zet niets in een winkelmand; afrekenen doe je zelf.
