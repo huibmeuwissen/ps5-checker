@@ -1,6 +1,6 @@
 """PS5-voorraadchecker.
 
-Kijkt bij Coolblue en Alternate of er een nieuwe
+Kijkt bij Coolblue, Alternate en Galaxus of er een nieuwe
 PS5 te koop is (verkocht door de winkel zelf) en stuurt een pushmelding via ntfy.
 
 Draait via GitHub Actions (zie .github/workflows/ps5.yml). Lokaal testen:
@@ -50,6 +50,9 @@ COOLBLUE_PRODUCTS = [
     "https://www.coolblue.nl/product/963048/playstation-5-slim-digital-edition-covers-zwart.html",
     "https://www.coolblue.nl/product/963050/playstation-5-slim-digital-edition-covers-zwart-oplaadstation.html",
     "https://www.coolblue.nl/product/952848/playstation-5-slim-disc-edition-oplaadstation.html",
+    "https://www.coolblue.nl/product/948334/playstation-5-slim-digital-edition-extra-controller-wit.html",
+    "https://www.coolblue.nl/product/948539/playstation-5-slim-digital-edition-extra-controller-wit-bluebuilt-oplaadstation.html",
+    "https://www.coolblue.nl/product/961287/playstation-5-slim-digital-edition-astro-bot.html",
 ]
 COOLBLUE_LISTING = "https://www.coolblue.nl/consoles/playstation5"
 
@@ -64,6 +67,11 @@ MEDIAMARKT_PRODUCTS = [
     "https://www.mediamarkt.nl/nl/product/_playstation-bundel-ps5-disc-edition-1tb-qware-ps5-gaming-starterkit-1916328.html",
 ]
 MEDIAMARKT_LISTING = "https://www.mediamarkt.nl/nl/category/playstation-5-consoles-1134.html"
+
+GALAXUS_PRODUCTS = [
+    "https://www.galaxus.nl/nl/s1/product/sony-playstation-5-slim-digitale-editie-spelcomputer-39726222",
+    "https://www.galaxus.nl/nl/s1/product/sony-playstation-5-slim-disc-edition-spelcomputer-39726201",
+]
 
 ALTERNATE_LISTING = "https://www.alternate.nl/listing.xhtml?q=playstation+5+console&s=price_asc"
 AMAZON_SEARCH = "https://www.amazon.nl/s?k=playstation+5+slim+console"
@@ -200,7 +208,7 @@ def check_coolblue() -> ShopResult:
     except Exception as e:  # lijst is optioneel
         res.error = f"overzicht: {e}"
     errors = 0
-    for url in urls[:16]:
+    for url in urls[:20]:
         try:
             soup = BeautifulSoup(fetch(url), "html.parser")
         except Exception as e:
@@ -229,7 +237,7 @@ def check_coolblue() -> ShopResult:
         elif stock is None and not sold_out and re.search(r"In mijn winkelwagen", txt):
             it.online = True
         res.items.append(it)
-    if errors and errors == len(urls[:16]):
+    if errors and errors == len(urls[:20]):
         res.ok = False
     return res
 
@@ -305,6 +313,37 @@ def check_mediamarkt() -> ShopResult:
     return res
 
 
+def check_galaxus() -> ShopResult:
+    res = ShopResult("Galaxus", ok=True)
+    errors = 0
+    for url in GALAXUS_PRODUCTS:
+        try:
+            soup = BeautifulSoup(fetch(url), "html.parser")
+        except Exception as e:
+            errors += 1
+            res.error = str(e)
+            continue
+        txt = page_text(soup)
+        h1 = soup.find("h1")
+        name = h1.get_text(" ", strip=True) if h1 else "PS5 (Galaxus)"
+        it = Item("Galaxus", name, url)
+        offers = jsonld_offers(soup)
+        stock = in_stock(offers[0].get("availability")) if offers else None
+        if offers:
+            it.price = parse_price(str(offers[0].get("price", "")))
+        if it.price is None:
+            m = re.search(r"EUR\s?([\d.]+,(?:\d{2}|–|-))", txt)
+            it.price = parse_price(m.group(1)) if m else None
+        backorder = bool(re.search(r"niet op voorraad|Levering tussen|bij leverancier|besteld", txt, re.I))
+        it.online = stock is True and not backorder
+        if backorder and re.search(r"Levering tussen[^.]{0,40}", txt):
+            it.note = re.search(r"Levering tussen[^.]{0,40}", txt).group(0)
+        res.items.append(it)
+    if errors == len(GALAXUS_PRODUCTS):
+        res.ok = False
+    return res
+
+
 def check_alternate() -> ShopResult:
     res = ShopResult("Alternate", ok=True)
     try:
@@ -356,7 +395,7 @@ def check_amazon() -> ShopResult:
 
 # bol, MediaMarkt en Amazon blokkeren scripts (HTTP 403/503); die worden daarom niet
 # gecontroleerd. Gebruik daarvoor de voorraadmeldingen in hun eigen apps.
-SHOPS = [check_coolblue, check_alternate]
+SHOPS = [check_coolblue, check_alternate, check_galaxus]
 
 
 # ---------------------------------------------------------------- melden
@@ -426,7 +465,29 @@ def main() -> int:
         notify(f"PS5 beschikbaar bij {it.shop}!", describe(it) +
                "\nSnel zijn: voorraad is vaak binnen minuten op.",
                url=it.url, priority="urgent", tags="rotating_light,video_game", dry_run=args.dry_run)
-    state["available"] = {k: asdict(v) for k, v in found.items()}
+    # Nog steeds beschikbaar na 20 minuten? Eén herinnering.
+    for k, it in found.items():
+        prev = previously.get(k)
+        if prev and not prev.get("_reminded"):
+            first = datetime.fromisoformat(prev.get("_since", now.isoformat()))
+            if (now - first).total_seconds() >= 20 * 60:
+                notify(f"Nog steeds: PS5 bij {it.shop}", describe(it), url=it.url,
+                       priority="high", tags="bell", dry_run=args.dry_run)
+                prev["_reminded"] = True
+    # Weer weg? Laten weten, zodat je niet voor niets gaat kijken.
+    for k, prev in previously.items():
+        if k not in found:
+            notify(f"PS5 bij {prev.get('shop')} weer uitverkocht",
+                   f"{prev.get('name')} is niet meer beschikbaar.", priority="low",
+                   tags="x", dry_run=args.dry_run)
+    new_state = {}
+    for k, v in found.items():
+        d = asdict(v)
+        prev = previously.get(k, {})
+        d["_since"] = prev.get("_since", now.isoformat())
+        d["_reminded"] = prev.get("_reminded", False)
+        new_state[k] = d
+    state["available"] = new_state
 
     # 2) Winkel die steeds faalt -> één waarschuwing na 6 mislukte checks op rij
     streaks = state.setdefault("fail_streak", {})
@@ -447,8 +508,10 @@ def main() -> int:
                 lines.append(f"{r.shop}: niet gelukt ({r.error[:60]})")
                 continue
             hits = [it for it in r.items if it.interesting]
+            prices = [i.price for i in r.items if i.price]
+            low = f", laagste prijs {fmt_price(min(prices))}" if prices else ""
             lines.append(f"{r.shop}: " + ("BESCHIKBAAR – " + "; ".join(describe(h) for h in hits)
-                                          if hits else f"niets (gecheckt: {len(r.items)})"))
+                                          if hits else f"niets op voorraad ({len(r.items)} gecheckt{low})"))
         notify("PS5-checker: dagoverzicht", "\n".join(lines), priority="low",
                tags="clipboard", dry_run=args.dry_run)
         if not args.summary:

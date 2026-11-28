@@ -1,6 +1,6 @@
 # PS5-voorraadchecker
 
-Kijkt automatisch bij **Coolblue** (online én ophalen in de winkel) en **Alternate** of er een
+Kijkt automatisch bij **Coolblue** (online én ophalen in de winkel), **Alternate** en **Galaxus** of er een
 nieuwe PS5 te koop is, en stuurt een **pushmelding naar je telefoon** via de gratis app *ntfy*.
 Draait gratis op GitHub Actions; je laptop hoeft niet aan.
 
@@ -8,7 +8,9 @@ Draait gratis op GitHub Actions; je laptop hoeft niet aan.
 
 - **Direct (hoge prioriteit):** een PS5 is online te bestellen bij de winkel zelf, of bij Coolblue
   op te halen in een winkel, voor maximaal **€850**. Tik op de melding om de productpagina te openen.
-- **Elke ochtend rond 8 uur:** een kort overzicht per winkel, zodat je weet dat de checker draait.
+- **Na 20 minuten nog steeds beschikbaar:** één herinnering.
+- **Weer uitverkocht:** een korte melding, zodat je niet voor niets gaat kijken.
+- **Elke ochtend rond 8 uur:** een kort overzicht per winkel met de laagste prijs, zodat je weet dat de checker draait.
 - **Als een winkel steeds niet lukt** (bijv. omdat hij scripts blokkeert): één waarschuwing.
 
 **bol, MediaMarkt en Amazon** blokkeren scripts en worden daarom niet gecontroleerd.
