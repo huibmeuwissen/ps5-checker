@@ -3,8 +3,7 @@ name: PS5-voorraadcheck
 on:
   schedule:
     # Tijden in UTC (Nederland = UTC+1 in de winter).
-    - cron: "*/5 6-21 * * *"          # elke dag 07:00-23:00: elke 5 minuten (kortste interval dat GitHub toestaat)
-    - cron: "*/30 22-23,0-5 * * *"    # 's nachts 23:00-07:00: elk half uur
+    - cron: "*/30 * * * *"            # elk half uur, dag en nacht
   push:
     branches: [main]              # na elke wijziging één testrun met overzicht
   workflow_dispatch:
