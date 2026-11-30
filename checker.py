@@ -52,7 +52,6 @@ COOLBLUE_PRODUCTS = [
     "https://www.coolblue.nl/product/952848/playstation-5-slim-disc-edition-oplaadstation.html",
     "https://www.coolblue.nl/product/948334/playstation-5-slim-digital-edition-extra-controller-wit.html",
     "https://www.coolblue.nl/product/948539/playstation-5-slim-digital-edition-extra-controller-wit-bluebuilt-oplaadstation.html",
-    "https://www.coolblue.nl/product/961287/playstation-5-slim-digital-edition-astro-bot.html",
 ]
 COOLBLUE_LISTING = "https://www.coolblue.nl/consoles/playstation5"
 
