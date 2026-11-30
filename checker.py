@@ -1,6 +1,6 @@
 """PS5-voorraadchecker.
 
-Kijkt bij Coolblue, Alternate en Galaxus of er een nieuwe
+Kijkt bij Coolblue en Alternate of er een nieuwe
 PS5 te koop is (verkocht door de winkel zelf) en stuurt een pushmelding via ntfy.
 
 Draait via GitHub Actions (zie .github/workflows/ps5.yml). Lokaal testen:
@@ -226,8 +226,10 @@ def check_coolblue() -> ShopResult:
         else:
             stock = None
         if it.price is None:
-            m = re.search(r"(\d[\d.]*),-", txt)
-            it.price = parse_price(m.group(0)) if m else None
+            # De verkoopprijs staat direct vóór de voorraadstatus, bv. "804,- Uitverkocht".
+            m = re.search(r"(\d[\d.]*),-\s+(?:Voordelige Tweedekans|Uitverkocht|Tijdelijk uitverkocht|"
+                          r"Niet op voorraad|Op voorraad|Morgen|Nog wel op te halen)", txt)
+            it.price = parse_price(m.group(1) + ",00") if m else None
         m = re.search(r"op te halen in (\d+) winkel", txt, re.I)
         if m:
             it.pickup_stores = int(m.group(1))
@@ -395,7 +397,7 @@ def check_amazon() -> ShopResult:
 
 # bol, MediaMarkt en Amazon blokkeren scripts (HTTP 403/503); die worden daarom niet
 # gecontroleerd. Gebruik daarvoor de voorraadmeldingen in hun eigen apps.
-SHOPS = [check_coolblue, check_alternate, check_galaxus]
+SHOPS = [check_coolblue, check_alternate]  # Galaxus blokkeert scripts (HTTP 403)
 
 
 # ---------------------------------------------------------------- melden
