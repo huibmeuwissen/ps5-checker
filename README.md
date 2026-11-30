@@ -20,9 +20,8 @@ Zet daarvoor de voorraadmelding aan in hun eigen app of op hun website.
 
 | Wanneer | Hoe vaak |
 |---|---|
-| Werkdagen 07:00–12:00 | elke 5 minuten |
-| Werkdagen 12:00–22:00 | elk kwartier |
-| Weekend 09:00–22:00 | elk half uur |
+| Elke dag 07:00–23:00 | elke 5 minuten |
+| 's Nachts 23:00–07:00 | elk half uur |
 
 GitHub Actions is gratis voor openbare repositories.
 GitHub voert geplande taken soms een paar minuten later uit dan gepland.
