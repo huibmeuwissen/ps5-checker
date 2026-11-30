@@ -499,6 +499,18 @@ def main() -> int:
                    "Die winkel wordt nu mogelijk niet goed gecontroleerd.",
                    priority="low", tags="warning", dry_run=args.dry_run)
 
+    status_lines = []
+    for r in results:
+        if not r.ok:
+            status_lines.append(f"{r.shop}: niet gelukt ({r.error[:60]})")
+            continue
+        hits = [it for it in r.items if it.interesting]
+        prices = [i.price for i in r.items if i.price]
+        low = f", laagste {fmt_price(min(prices))}" if prices else ""
+        status_lines.append(f"{r.shop}: " + ("BESCHIKBAAR – " + "; ".join(describe(h) for h in hits)
+                                             if hits else f"niets ({len(r.items)} gecheckt{low})"))
+    state["last_results"] = status_lines
+
     # 3) Dagelijks overzicht rond 08:30 (of op verzoek) zodat je weet dat hij draait
     today = now.strftime("%Y-%m-%d")
     if args.summary or (now.hour >= 8 and state.get("last_summary") != today):
