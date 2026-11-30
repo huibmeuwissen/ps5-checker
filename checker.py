@@ -220,16 +220,14 @@ def check_coolblue() -> ShopResult:
         name = h1.get_text(" ", strip=True) if h1 else url.rsplit("/", 1)[-1]
         it = Item("Coolblue", name, url)
         offers = jsonld_offers(soup)
-        if offers:
-            it.price = parse_price(str(offers[0].get("price", ""))) or it.price
-            stock = in_stock(offers[0].get("availability"))
-        else:
-            stock = None
-        if it.price is None:
+        stock = in_stock(offers[0].get("availability")) if offers else None
+        if True:
             # De verkoopprijs staat direct vóór de voorraadstatus, bv. "804,- Uitverkocht".
             m = re.search(r"(\d[\d.]*),-\s+(?:Voordelige Tweedekans|Uitverkocht|Tijdelijk uitverkocht|"
                           r"Niet op voorraad|Op voorraad|Morgen|Nog wel op te halen)", txt)
             it.price = parse_price(m.group(1) + ",00") if m else None
+        if it.price is None and offers:
+            it.price = parse_price(str(offers[0].get("price", "")))
         m = re.search(r"op te halen in (\d+) winkel", txt, re.I)
         if m:
             it.pickup_stores = int(m.group(1))
@@ -512,6 +510,10 @@ def main() -> int:
         status_lines.append(f"{r.shop}: " + ("BESCHIKBAAR – " + "; ".join(describe(h) for h in hits)
                                              if hits else f"niets ({len(r.items)} gecheckt{low})"))
     state["last_results"] = status_lines
+    state["last_items"] = [f"{it.shop} | {it.name[:60]} | {fmt_price(it.price)} | "
+                           f"{'online' if it.online else ''}{' ophalen:' + str(it.pickup_stores) if it.pickup_stores else ''}"
+                           f"{' | ' + it.note if it.note else ''} | {it.url}"
+                           for r in results for it in r.items]
 
     # 3) Dagelijks overzicht rond 08:30 (of op verzoek) zodat je weet dat hij draait
     today = now.strftime("%Y-%m-%d")
