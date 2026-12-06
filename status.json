@@ -1,0 +1,32 @@
+{
+  "available": {},
+  "fail_streak": {
+    "Coolblue": 0,
+    "bol": 1,
+    "MediaMarkt": 1,
+    "Alternate": 0,
+    "Amazon.nl": 1,
+    "Galaxus": 27
+  },
+  "last_summary": "2026-12-05",
+  "last_run": "2026-12-06T01:10:54+01:00",
+  "last_results": [
+    "Coolblue: niets (8 gecheckt, laagste €804,00)",
+    "Alternate: niets (5 gecheckt, laagste €899,00)"
+  ],
+  "last_items": [
+    "Coolblue | PlayStation 5 Slim Digital Edition | €804,00 |  | https://www.coolblue.nl/product/941836/playstation-5-slim-digital-edition.html",
+    "Coolblue | PlayStation 5 Slim Disc Edition | €857,00 |  | https://www.coolblue.nl/product/941835/playstation-5-slim-disc-edition.html",
+    "Coolblue | PlayStation 5 Slim Digital Edition + BlueBuilt oplaadstation | €844,00 |  | https://www.coolblue.nl/product/942411/playstation-5-slim-digital-edition-bluebuilt-oplaadstation.html",
+    "Coolblue | PlayStation 5 Slim Digital Edition + Covers Zwart | €839,00 |  | https://www.coolblue.nl/product/963048/playstation-5-slim-digital-edition-covers-zwart.html",
+    "Coolblue | PlayStation 5 Slim Digital Edition + Covers Zwart + Oplaadst | €879,00 |  | https://www.coolblue.nl/product/963050/playstation-5-slim-digital-edition-covers-zwart-oplaadstation.html",
+    "Coolblue | PlayStation 5 Slim Disc Edition + Oplaadstation | €897,00 |  | https://www.coolblue.nl/product/952848/playstation-5-slim-disc-edition-oplaadstation.html",
+    "Coolblue | PlayStation 5 Slim Digital Edition + Extra Controller Wit | €857,00 |  | https://www.coolblue.nl/product/948334/playstation-5-slim-digital-edition-extra-controller-wit.html",
+    "Coolblue | PlayStation 5 Slim Digital Edition + Extra Controller Wit +  | €897,00 |  | https://www.coolblue.nl/product/948539/playstation-5-slim-digital-edition-extra-controller-wit-bluebuilt-oplaadstation.html",
+    "Alternate | Sony PlayStation 5 Slim Digital Edition | €899,00 |  | https://www.alternate.nl/Sony-Interactive-Entertainment/PlayStation-5-Slim-Digital-Edition-game-console/html/product/100155464",
+    "Alternate | Sony PlayStation 5 Slim Digital Edition + 2x DualSense draad | €999,00 |  | https://www.alternate.nl/Sony/PlayStation-5-Slim-Digital-Edition-plus-2x-DualSense-draadloze-controllers-game-console/html/product/1943806",
+    "Alternate | Sony PlayStation 5 Slim E-Chassis | €999,00 |  | https://www.alternate.nl/Sony-Interactive-Entertainment/PlayStation-5-Slim-E-Chassis-game-console/html/product/100155463",
+    "Alternate | Sony PlayStation 5 Slim + 2x DualSense draadloze controllers | €1.199,00 | online | https://www.alternate.nl/Sony-Interactive-Entertainment/PlayStation-5-Slim-plus-2x-DualSense-draadloze-controllers-game-console/html/product/1943802",
+    "Alternate | Sony PlayStation 5 Pro Digital Edition - 2 TB | €1.599,00 |  | https://www.alternate.nl/Sony-Interactive-Entertainment/PlayStation-5-Pro-Digital-Edition-2-TB-game-console/html/product/100160951"
+  ]
+}
