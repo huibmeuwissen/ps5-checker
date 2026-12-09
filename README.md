@@ -9,6 +9,7 @@ Draait gratis op GitHub Actions; je laptop hoeft niet aan.
 - **Direct (hoge prioriteit):** een PS5 is online te bestellen bij de winkel zelf, of bij Coolblue
   op te halen in een winkel, voor maximaal **€850**. Tik op de melding om de productpagina te openen.
 - **Na 20 minuten nog steeds beschikbaar:** één herinnering.
+- **Prijsdaling:** zakt de prijs van een beschikbare PS5 met €50 of meer, dan krijg je een melding.
 - **Weer uitverkocht:** een korte melding, zodat je niet voor niets gaat kijken.
 - **Elke ochtend rond 8 uur:** een kort overzicht per winkel met de laagste prijs, zodat je weet dat de checker draait.
 - **Als een winkel steeds niet lukt** (bijv. omdat hij scripts blokkeert): één waarschuwing.

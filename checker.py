@@ -28,6 +28,7 @@ from bs4 import BeautifulSoup
 # ---------------------------------------------------------------- instellingen
 
 MAX_PRICE = float(os.environ.get("MAX_PRICE", "850"))
+PRICE_DROP = float(os.environ.get("PRICE_DROP", "50"))  # melding bij prijsdaling van minstens dit bedrag
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh")
 STATE_FILE = Path(os.environ.get("STATE_FILE", "state/state.json"))
@@ -473,6 +474,17 @@ def main() -> int:
                 notify(f"Nog steeds: PS5 bij {it.shop}", describe(it), url=it.url,
                        priority="high", tags="bell", dry_run=args.dry_run)
                 prev["_reminded"] = True
+    # Prijs van een beschikbare PS5 flink gezakt (>= PRICE_DROP)? Melden.
+    for k, it in found.items():
+        prev = previously.get(k)
+        if not prev or it.price is None:
+            continue
+        ref = prev.get("_notified_price", prev.get("price"))
+        if ref is not None and it.price <= ref - PRICE_DROP:
+            notify(f"Prijsdaling: PS5 bij {it.shop}",
+                   f"{it.name} nu {fmt_price(it.price)} (was {fmt_price(ref)}).",
+                   url=it.url, priority="high", tags="chart_with_downwards_trend", dry_run=args.dry_run)
+            prev["_notified_price"] = it.price
     # Weer weg? Laten weten, zodat je niet voor niets gaat kijken.
     for k, prev in previously.items():
         if k not in found:
@@ -485,6 +497,7 @@ def main() -> int:
         prev = previously.get(k, {})
         d["_since"] = prev.get("_since", now.isoformat())
         d["_reminded"] = prev.get("_reminded", False)
+        d["_notified_price"] = prev.get("_notified_price", prev.get("price", v.price))
         new_state[k] = d
     state["available"] = new_state
 
